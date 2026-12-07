@@ -8,7 +8,13 @@ Language: [English](#english) | [中文](#中文)
 
 ## 中文
 
-Paper.js 已于 2026 年 10 月 22 日（UTC）通过 [PR #2422](https://github.com/paperjs/paper.js/pull/2422) 将原生路径偏移和描边轮廓功能合入 develop 分支。建议后续优先使用官方的 offset() 和 outline() API，并确认所用 Paper.js 版本已包含这些功能。
+### 项目状态：已退役
+
+`paperjs-offset` 已退役，不再继续开发。已有版本、API 文档和示例保留给仍在使用本库的旧项目。
+
+Paper.js [0.17.0 稳定版](https://github.com/paperjs/paper.js/releases/tag/v0.17.0)已正式提供原生 `PathItem#offset()` 和 `PathItem#outline()`。**新项目请使用 Paper.js 0.17.0 或更新稳定版的原生 API。** 本页后续内容用于维护已有的 `paperjs-offset` 集成。
+
+截至 2026-12-07，npm 的 `latest` 指向 `0.17.0`，`next` 指向 [1.0.0-rc.1](https://github.com/paperjs/paper.js/releases/tag/v1.0.0-rc.1)；后者仍是预发行版本。
 
 ### 简介
 
@@ -16,7 +22,7 @@ Paper.js 已于 2026 年 10 月 22 日（UTC）通过 [PR #2422](https://github.
 
 项目主页：<https://glenzli.com/projects/paperjs-offset/>
 
-新代码推荐直接使用命名函数：
+已有集成若继续使用本库，建议使用命名函数：
 
 ```ts
 import paper from 'paper';
@@ -25,7 +31,7 @@ import { analyze, offset, offsetStroke } from 'paperjs-offset';
 paper.setup(new paper.Size(400, 300));
 ```
 
-### 推荐 API
+### 已有集成的 API
 
 ```ts
 function offset(
@@ -296,7 +302,7 @@ runtime 不依赖 `window.onload`，只操作传入的 `container`，CSS 类名�
 
 ### 兼容 API
 
-旧入口仍然可用，但新代码应优先使用上面的命名函数。
+兼容入口为旧项目保留；已有集成若继续使用本库，建议优先采用上面的命名函数。
 
 #### 静态类
 
@@ -390,7 +396,13 @@ MIT。详见 [LICENSE](LICENSE)。
 
 ## English
 
-Paper.js merged native path offsetting and stroke outline support into its develop branch on October 22, 2026 (UTC), via [PR #2422](https://github.com/paperjs/paper.js/pull/2422). We recommend using the official offset() and outline() APIs going forward. Please make sure your Paper.js version includes these features.
+### Project status: retired
+
+`paperjs-offset` is retired and is no longer under active development. Existing releases, API documentation, and examples are retained for legacy projects already using this package.
+
+The stable [Paper.js 0.17.0 release](https://github.com/paperjs/paper.js/releases/tag/v0.17.0) includes native `PathItem#offset()` and `PathItem#outline()`. **For new projects, use these native APIs in Paper.js 0.17.0 or a newer stable release.** The rest of this README documents existing `paperjs-offset` integrations.
+
+As of 2026-12-07, npm's `latest` points to `0.17.0` and `next` points to [1.0.0-rc.1](https://github.com/paperjs/paper.js/releases/tag/v1.0.0-rc.1). The latter is still a pre-release.
 
 ### Overview
 
@@ -398,7 +410,7 @@ Paper.js merged native path offsetting and stroke outline support into its devel
 
 Project homepage: <https://glenzli.com/projects/paperjs-offset/>
 
-Use the named functions for new code:
+For existing integrations that continue to use this package, prefer the named functions:
 
 ```ts
 import paper from 'paper';
@@ -407,7 +419,7 @@ import { analyze, offset, offsetStroke } from 'paperjs-offset';
 paper.setup(new paper.Size(400, 300));
 ```
 
-### Recommended API
+### API for existing integrations
 
 ```ts
 function offset(
@@ -678,7 +690,7 @@ The runtime does not depend on `window.onload`, only mutates the provided `conta
 
 ### Compatibility API
 
-Older entry points still exist, but new code should prefer the named functions above.
+These entry points are retained for legacy projects. Existing integrations that continue to use this package should prefer the named functions above.
 
 #### Static Class
 
